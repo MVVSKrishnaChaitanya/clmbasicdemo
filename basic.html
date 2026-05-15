@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html>
+<body>
+
+<h3>Contract Management</h3>
+
+<input id="name" placeholder="Contract Name">
+<button onclick="addContract()">Add</button>
+
+<ul id="list"></ul>
+
+<script>
+let contracts = [];
+
+function addContract() {
+    let c = document.getElementById("name").value;
+    contracts.push({ name: c, status: "Created" });
+    render();
+}
+
+function render() {
+    document.getElementById("list").innerHTML =
+        contracts.map((c, i) =>
+            `<li>${c.name} - ${c.status}
+            <button onclick="update(${i})">Next Stage</button></li>`
+        ).join("");
+}
+
+function update(i) {
+    let stages = ["Created", "Reviewed", "Signed", "Completed"];
+    let idx = stages.indexOf(contracts[i].status);
+    if (idx < stages.length - 1) {
+        contracts[i].status = stages[idx + 1];
+    }
+    render();
+}
+</script>
+
+</body>
+</html>
